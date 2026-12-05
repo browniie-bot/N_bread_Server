@@ -10,7 +10,7 @@ import fs from 'fs';
 import bodyParser from 'body-parser';
 import swaggerUi from 'swagger-ui-express';
 import swaggerFile from './config/swagger/swagger.json';
-import admin from 'firebase-admin';
+import { initializeApp, cert, ServiceAccount } from 'firebase-admin/app';
 import * as serviceAccount from './config/firebase-admin.json';
 import config from './config';
 import { router } from './routes/index';
@@ -19,8 +19,8 @@ import { errorHandler } from './modules/error/errorHandler';
 import { logger } from './config/winston';
 const app = express();
 
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccount as admin.ServiceAccount),
+initializeApp({
+  credential:cert(serviceAccount as ServiceAccount),
 });
 
 passportIndex();
