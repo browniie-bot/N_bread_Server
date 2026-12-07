@@ -20,7 +20,6 @@ import { DealWithStatusDto } from '../dto/deal/dealWithStatusDto';
 import { deals } from '@prisma/client';
 import { NextFunction, Request, Response } from 'express';
 import {
-  DataMessagePayload,
   Notification,
 } from 'firebase-admin/lib/messaging/messaging-api';
 
@@ -170,7 +169,7 @@ const joinDeal = async (req: Request, res: Response, next: NextFunction) => {
       body: `${user.nick}님이 N빵에 참여하여 인원이 ${updatedDeal.currentMember} / ${updatedDeal.totalMember} 가 되었습니다!`,
     };
 
-    const fcmData: DataMessagePayload = {
+    const fcmData: { [key: string]: string } = {
       type: 'deal',
       dealId: dealId.toString(),
     };

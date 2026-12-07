@@ -7,7 +7,6 @@ import {
   userRepository,
 } from '../repository';
 import {
-  DataMessagePayload,
   Notification,
 } from 'firebase-admin/lib/messaging/messaging-api';
 import { commentModule, fcmHandler } from '../modules';
@@ -43,7 +42,7 @@ const createComment = async (
         title: 'N빵에 새로운 댓글이 달렸어요',
         body: content,
       };
-      const fcmData: DataMessagePayload = {
+      const fcmData: { [key: string]: string } = {
         type: 'deal',
         dealId: `${dealId}`,
       };
@@ -165,7 +164,7 @@ const createReply = async (req: Request, res: Response, next: NextFunction) => {
         title: 'N빵에 새로운 대댓글이 달렸어요',
         body: content,
       };
-      const fcmData: DataMessagePayload = {
+      const fcmData: { [key: string]: string } = {
         type: 'deal',
         dealId: `${dealId}`,
       };
