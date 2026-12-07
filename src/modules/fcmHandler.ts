@@ -1,8 +1,7 @@
 import axios from 'axios';
-import admin from 'firebase-admin';
+import { getMessaging } from 'firebase-admin/messaging';
 import {
   Notification,
-  DataMessagePayload,
   TopicMessage,
 } from 'firebase-admin/lib/messaging/messaging-api';
 import { MulticastMessage } from 'firebase-admin/lib/messaging/messaging-api';
@@ -13,27 +12,27 @@ const dealSubscribe = async (userId: number, dealId: number) => {
   if (Object.keys(fcmTokenJson.data).length !== 0) {
     const fcmToken = fcmTokenJson.data.Item.fcmToken;
     const fcmTopicName = `dealFcmTopic` + dealId;
-    await admin.messaging().subscribeToTopic(fcmToken, fcmTopicName);
+    await getMessaging().subscribeToTopic(fcmToken, fcmTopicName);
   }
 };
 
 const sendToSub = async (
   topic: string,
   notification: Notification,
-  data: DataMessagePayload,
+  data: { [key: string]: string },
 ) => {
   const topicMessage: TopicMessage = {
     topic: topic,
     notification: notification,
     data: data,
   };
-  await admin.messaging().send(topicMessage);
+  await getMessaging().send(topicMessage);
 };
 
 const sendMulticast = async (
   fcmTokenList: string[],
   notification: Notification,
-  data: DataMessagePayload,
+  data: { [key: string]: string },
 ) => {
   if (fcmTokenList.length > 0) {
     const multicastMessage: MulticastMessage = {
@@ -41,7 +40,7 @@ const sendMulticast = async (
       notification: notification,
       data: data,
     };
-    await admin.messaging().sendMulticast(multicastMessage);
+    await getMessaging().sendEachForMulticast(multicastMessage);
   }
 };
 
